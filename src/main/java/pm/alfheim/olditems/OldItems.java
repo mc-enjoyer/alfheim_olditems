@@ -23,13 +23,13 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.client.MinecraftForgeClient;
 
 /**
- * Draws the items 1.7 took out as 1.6.4 did, on servers that have them (RustBukkit 1.2.24), and offers
+ * Draws the items 1.7 took out as 1.6.4 did, on servers that have them (RustBukkit 1.2.26), and offers
  * them in the creative inventory there: on a page of their own and in the search. Poppies look like
  * roses everywhere; that is only the files in assets.
  */
 @Mod(modid = "olditems", name = "Alfheim OldItems", version = OldItems.VERSION, acceptableRemoteVersions = "*")
 public final class OldItems {
-    static final String VERSION = "1.0";
+    static final String VERSION = "1.1";
     /** A server that has these items says so here, with a 1, when a player joins. */
     private static final String CHANNEL = "RB|OldItems";
 

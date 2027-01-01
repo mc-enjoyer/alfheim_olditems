@@ -1,4 +1,4 @@
-# Builds build\alfheim_olditems-1.0-mc1.7.2.jar with JDK 8 and nothing downloaded: the Minecraft
+# Builds build\alfheim_olditems-1.1-mc1.7.2.jar with JDK 8 and nothing downloaded: the Minecraft
 # and Forge classes and the renaming tool come from a checkout of Baritone1.7 that was built once.
 param(
     # a client of Minecraft 1.6.4, for the picture of the rose
@@ -8,7 +8,7 @@ param(
     [string]$GradleCache = (Join-Path $env:USERPROFILE '.gradle\caches\modules-2\files-2.1')
 )
 $ErrorActionPreference = 'Stop'
-$version = '1.0'
+$version = '1.1'
 $mc = Join-Path $Toolkit 'build\mc'
 $mcp = Join-Path $mc 'forge-1.7.2-10.12.2.1161-mc172-mcp.jar'
 $out = Join-Path $PSScriptRoot 'build'

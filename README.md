@@ -1,7 +1,7 @@
 # Alfheim OldItems
 
 A small client mod for Minecraft 1.7.2 with Forge. Minecraft 1.7 took out 27 items: 26 blocks that were
-items too, and the locked chest. RustBukkit 1.2.24 and newer has them again, and sends other clients the
+items too, and the locked chest. RustBukkit 1.2.26 and newer has them again (1.2.24 needs version 1.0 of this mod), and sends other clients the
 nearest item of 1.7.2 with the old name. With this mod:
 
 - **They look as in 1.6.4,** in the inventory, in the hand and on the ground.
@@ -12,13 +12,13 @@ nearest item of 1.7.2 with the old name. With this mod:
 ## Installing
 
 1. Install Forge for Minecraft 1.7.2 (built against 10.12.2.1161).
-2. Put `alfheim_olditems-1.0-mc1.7.2.jar` into the `mods` folder of the client.
+2. Put `alfheim_olditems-1.1-mc1.7.2.jar` into the `mods` folder of the client.
 
 Do not put the mod on a server.
 
 ## Building
 
-`build.ps1` makes `build\alfheim_olditems-1.0-mc1.7.2.jar`. It downloads nothing. It needs JDK 8, a
+`build.ps1` makes `build\alfheim_olditems-1.1-mc1.7.2.jar`. It downloads nothing. It needs JDK 8, a
 checkout of `Baritone1.7` beside this folder that has been built once, which has the Minecraft and Forge
 classes and the renaming tool, and a client jar of Minecraft 1.6.4 for the picture of the rose, which is
 Mojang's and therefore not in this repository:
