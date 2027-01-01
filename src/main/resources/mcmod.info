@@ -1,0 +1,10 @@
+[
+  {
+    "modid": "olditems",
+    "name": "Alfheim OldItems",
+    "description": "The items Minecraft 1.7 took out, as 1.6.4 drew them, on servers that have them, and roses for poppies.",
+    "version": "1.0",
+    "mcversion": "1.7.2",
+    "authorList": ["Alfheim"]
+  }
+]
