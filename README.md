@@ -7,21 +7,23 @@ nearest item of 1.7.2 with the old name. With this mod:
 - **They look as in 1.6.4,** in the inventory, in the hand and on the ground.
 - **The creative inventory has them,** on a page of their own ("Minecraft 1.6.4") and in the search. Only
   on servers that say they have these items; elsewhere the inventory is as always.
-- **Poppies are roses** again, in picture and name, on every server and in single player.
+- **Poppies are called Rose** again, on every server and in single player. They look as in 1.7.2.
 
 ## Installing
 
 1. Install Forge for Minecraft 1.7.2 (built against 10.12.2.1161).
-2. Put `alfheim_olditems-1.1-mc1.7.2.jar` into the `mods` folder of the client.
+2. Put `alfheim_olditems-1.1.1-mc1.7.2.jar` into the `mods` folder of the client.
 
 Do not put the mod on a server.
 
 ## Building
 
-`build.ps1` makes `build\alfheim_olditems-1.1-mc1.7.2.jar`. It downloads nothing. It needs JDK 8, a
+`build.ps1` makes `build\alfheim_olditems-1.1.1-mc1.7.2.jar`. It downloads nothing. It needs JDK 8 and a
 checkout of `Baritone1.7` beside this folder that has been built once, which has the Minecraft and Forge
-classes and the renaming tool, and a client jar of Minecraft 1.6.4 for the picture of the rose, which is
-Mojang's and therefore not in this repository:
+classes and the renaming tool.
+
+The old picture of the rose is Mojang's and therefore neither in this repository nor in the releases. To
+have it in a copy for yourself, give the build a client jar of Minecraft 1.6.4:
 
 ```powershell
 .\build.ps1 -OldClient C:\path\to\1.6.4_client.jar
