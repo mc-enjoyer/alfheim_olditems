@@ -70,7 +70,7 @@ final class Look implements IItemRenderer {
         }
         if (type == ItemRenderType.ENTITY) {
             Block b = Block.getBlockFromItem(s.getItem());
-            if (i.standIn instanceof net.minecraft.item.ItemBlock && RenderBlocks.renderItemIn3d(b.getRenderType())) {
+            if (s.getItem() instanceof net.minecraft.item.ItemBlock && RenderBlocks.renderItemIn3d(b.getRenderType())) {
                 // (made half as large for the block of the stand-in)
                 GL11.glScalef(2.0F, 2.0F, 2.0F);
             }

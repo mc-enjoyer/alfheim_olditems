@@ -14,19 +14,19 @@ import net.minecraft.util.IIcon;
  * translation) and what it drew: a flat picture of the sheet of blocks, or one of these blocks as a cube.
  */
 enum OldItem {
-    BED_BLOCK(26, 152, "Bed", "bed_feet_top"),
+    BED_BLOCK(26, 355, 152, "Bed", "bed_feet_top"),
     PISTON_HEAD(34, 33, "tile.null.name", "piston_top_normal"),
     PISTON_EXTENSION(36, 29, "tile.null.name", "piston_top_normal"),
     REDSTONE_WIRE(55, 331, "Redstone Dust", "redstone_dust_cross"),
-    WHEAT_BLOCK(59, 296, "Crops", "wheat_stage_0"),
-    STANDING_SIGN(63, 5, "Sign", "planks_oak"),
-    WOODEN_DOOR_BLOCK(64, 96, "Wooden Door", "door_wood_lower"),
-    WALL_SIGN(68, 5, "Sign", "planks_oak"),
-    IRON_DOOR_BLOCK(71, 42, "Iron Door", "door_iron_lower"),
+    WHEAT_BLOCK(59, 295, 296, "Crops", "wheat_stage_0"),
+    STANDING_SIGN(63, 323, 5, "Sign", "planks_oak"),
+    WOODEN_DOOR_BLOCK(64, 324, 96, "Wooden Door", "door_wood_lower"),
+    WALL_SIGN(68, 323, 5, "Sign", "planks_oak"),
+    IRON_DOOR_BLOCK(71, 330, 42, "Iron Door", "door_iron_lower"),
     LIT_REDSTONE_ORE(74, 73, "Redstone Ore", Blocks.lit_redstone_ore),
     UNLIT_REDSTONE_TORCH(75, 76, "Redstone Torch", "redstone_torch_off"),
     REEDS_BLOCK(83, 338, "Sugar cane", "reeds"),
-    CAKE_BLOCK(92, 80, "Cake", Blocks.cake),
+    CAKE_BLOCK(92, 354, 80, "Cake", Blocks.cake),
     UNPOWERED_REPEATER(93, 356, "tile.diode.name", "repeater_off"),
     POWERED_REPEATER(94, 356, "tile.diode.name", "repeater_on"),
     LOCKED_CHEST(95, 146, "Locked chest", new NoPicture()),
@@ -47,14 +47,24 @@ enum OldItem {
 
     final int number;
     final Item standIn;
+    /**
+     * The one that servers before RustBukkit 1.2.31 know, and the creative inventory offers: every server takes it,
+     * and 64 of it fit in a stack here.
+     */
+    final Item before;
     /** One of these two is null. */
     final String picture;
     final Block cube;
     private final String title;
 
     OldItem(int number, int standIn, String title, Object look) {
+        this(number, standIn, standIn, title, look);
+    }
+
+    OldItem(int number, int standIn, int before, String title, Object look) {
         this.number = number;
         this.standIn = Item.getItemById(standIn);
+        this.before = Item.getItemById(before);
         this.title = title;
         picture = look instanceof String ? (String) look : null;
         cube = look instanceof Block ? (Block) look : null;
@@ -68,7 +78,7 @@ enum OldItem {
         }
         int number = tag.getCompoundTag(NOTE).getShort("old");
         for (OldItem i : values()) {
-            if (i.number == number && i.standIn == s.getItem()) {
+            if (i.number == number && (i.standIn == s.getItem() || i.before == s.getItem())) {
                 return i;
             }
         }
@@ -84,7 +94,7 @@ enum OldItem {
         NBTTagCompound tag = new NBTTagCompound();
         tag.setTag("display", display);
         tag.setTag(NOTE, note);
-        ItemStack s = new ItemStack(standIn);
+        ItemStack s = new ItemStack(before);
         s.setTagCompound(tag);
         return s;
     }
