@@ -30,7 +30,7 @@ import net.minecraftforge.common.MinecraftForge;
  */
 @Mod(modid = "olditems", name = "Alfheim OldItems", version = OldItems.VERSION, acceptableRemoteVersions = "*")
 public final class OldItems {
-    static final String VERSION = "1.1.2";
+    static final String VERSION = "1.1.3";
     /** A server that has these items says so here, with a 1, when a player joins. */
     private static final String CHANNEL = "RB|OldItems";
 

@@ -14,6 +14,8 @@ import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
+import net.minecraft.network.play.client.C08PacketPlayerBlockPlacement;
+import net.minecraft.network.play.client.C09PacketHeldItemChange;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.util.AxisAlignedBB;
@@ -22,15 +24,16 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import net.minecraftforge.client.event.DrawBlockHighlightEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import org.lwjgl.opengl.GL11;
 
 /**
- * Old items once they are placed. A locked chest is a trapped chest with a bit of its data set, and is drawn as
- * 1.6.4 did: a whole block without a picture. And the client, which puts down the stand-in's block until the server
+ * Old items once they are placed. A locked chest is a chest or a trapped chest with a bit of its data set, and is
+ * drawn as 1.6.4 did: a whole block without a picture. It may be placed beside any other. And the client, which puts down the stand-in's block until the server
  * answers, puts down the right one at once: a lamp that is lit, a torch that is not, a chest that is locked.
  */
 final class Placed extends TileEntitySpecialRenderer {
-    /** The bit of a trapped chest's data that says it is locked (RustBukkit's rust/src/item/old.rs). */
+    /** The bit of a chest's data that says it is locked (RustBukkit's rust/src/item/old.rs). */
     private static final int LOCKED = 8;
     /** Further than anybody reaches. */
     private static final int REACH = 7;
@@ -59,7 +62,34 @@ final class Placed extends TileEntitySpecialRenderer {
     }
 
     private static boolean locked(World w, int x, int y, int z) {
-        return w.getBlock(x, y, z) == Blocks.trapped_chest && (w.getBlockMetadata(x, y, z) & LOCKED) != 0;
+        Block b = w.getBlock(x, y, z);
+        return (b == Blocks.trapped_chest || b == Blocks.chest) && (w.getBlockMetadata(x, y, z) & LOCKED) != 0;
+    }
+
+    /**
+     * The game takes a locked chest in the hand for a trapped one: it would not ask the server to put it beside two
+     * others, or show it when it is put against one. Here the server is asked, and its answer is what is shown.
+     */
+    @SubscribeEvent
+    public void click(PlayerInteractEvent e) {
+        Minecraft mc = Minecraft.getMinecraft();
+        MovingObjectPosition at = mc.objectMouseOver;
+        // (in single player the server's half of the game tells of its clicks here too)
+        if (e.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || e.entityPlayer != mc.thePlayer || at == null || at.hitVec == null
+                || OldItem.of(mc.thePlayer.getHeldItem()) != OldItem.LOCKED_CHEST) {
+            return;
+        }
+        World w = mc.theWorld;
+        int bx = e.x + Facing.offsetsXForSide[e.face], by = e.y + Facing.offsetsYForSide[e.face], bz = e.z + Facing.offsetsZForSide[e.face];
+        if (!locked(w, e.x, e.y, e.z) && Blocks.trapped_chest.canPlaceBlockAt(w, bx, by, bz)) {
+            return;
+        }
+        e.setCanceled(true);
+        // (the slot may have changed in this very tick)
+        mc.thePlayer.sendQueue.addToSendQueue(new C09PacketHeldItemChange(mc.thePlayer.inventory.currentItem));
+        mc.thePlayer.sendQueue.addToSendQueue(new C08PacketPlayerBlockPlacement(e.x, e.y, e.z, e.face, mc.thePlayer.getHeldItem(),
+                (float) at.hitVec.xCoord - e.x, (float) at.hitVec.yCoord - e.y, (float) at.hitVec.zCoord - e.z));
+        mc.thePlayer.swingItem();
     }
 
     @Override
